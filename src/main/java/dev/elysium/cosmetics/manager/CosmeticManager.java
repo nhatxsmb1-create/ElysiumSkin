@@ -40,11 +40,12 @@ public class CosmeticManager {
                 if (sSection == null) continue;
 
                 String displayName = sSection.getString("display-name", skinId);
+                String material = sSection.getString("material", "DIAMOND_SWORD");
                 int modelData = sSection.getInt("model-data", 0);
                 String permission = sSection.getString("permission", "");
                 List<String> lore = sSection.getStringList("lore");
 
-                SkinData data = new SkinData(weaponId, skinId, displayName, modelData, permission, lore);
+                SkinData data = new SkinData(weaponId, skinId, displayName, material, modelData, permission, lore);
                 
                 // Load effect overrides
                 ConfigurationSection effects = sSection.getConfigurationSection("effects");

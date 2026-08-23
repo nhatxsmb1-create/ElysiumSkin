@@ -6,6 +6,7 @@ public class SkinData {
     private final String weaponId;
     private final String skinId;
     private final String displayName;
+    private final String material;
     private final int modelData;
     private final String permission;
     private final List<String> lore;
@@ -14,10 +15,11 @@ public class SkinData {
     private final java.util.Map<String, String> particleOverrides = new java.util.HashMap<>();
     private final java.util.Map<String, String> soundOverrides = new java.util.HashMap<>();
 
-    public SkinData(String weaponId, String skinId, String displayName, int modelData, String permission, List<String> lore) {
+    public SkinData(String weaponId, String skinId, String displayName, String material, int modelData, String permission, List<String> lore) {
         this.weaponId = weaponId;
         this.skinId = skinId;
         this.displayName = displayName;
+        this.material = material;
         this.modelData = modelData;
         this.permission = permission;
         this.lore = lore;

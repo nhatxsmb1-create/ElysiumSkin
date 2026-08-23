@@ -32,6 +32,21 @@ public class CosmeticAPI {
         return -1;
     }
 
+    /** Lấy Material của skin đang được trang bị. Trả về null nếu không có skin. */
+    public static String getSkinMaterial(Player player, String weaponId) {
+        if (plugin == null) return null;
+        String activeSkinId = getActiveSkinId(player, weaponId);
+        if (activeSkinId == null || activeSkinId.isEmpty() || activeSkinId.equalsIgnoreCase("default")) {
+            return null;
+        }
+
+        SkinData skinData = plugin.getCosmeticManager().getSkin(weaponId, activeSkinId);
+        if (skinData != null) {
+            return skinData.getMaterial();
+        }
+        return null;
+    }
+
     public static String getSkinParticle(Player player, String weaponId, String skillId) {
         if (plugin == null) return null;
         String activeSkinId = getActiveSkinId(player, weaponId);

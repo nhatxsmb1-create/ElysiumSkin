@@ -1,14 +1,16 @@
 skins:
   FLORENTINO_SWORD:
     tinh_he:
-      display-name: "&bKiếm Florentino - Tinh Hệ"
+      display-name: "&bKiếm Florentino &7- &3Tinh Hệ"
+      material: DIAMOND_SWORD
       model-data: 1002
       permission: "elysium.skin.tinh_he"
       lore:
-        - "&7Vũ khí đến từ ngân hà xa xôi."
-        - "&7Toát lên ánh sáng của các vì sao."
-        - "&7"
-        - "&e✦ Phẩm chất: &dTHẦN THOẠI"
+        - "&8▪ &7Chế tác từ lõi một vì sao sắp tàn,"
+        - "&8▪ &7lưỡi kiếm lấp lánh ánh sáng ngân hà."
+        - ""
+        - "&d✨ Phẩm chất: &lTHẦN THOẠI"
+        - "&b✨ Hiệu ứng: &fBụi Sao Xanh & Rồng Khạc"
       effects:
         SKILL1:
           particle: "SOUL_FIRE_FLAME"
@@ -18,11 +20,13 @@ skins:
         ULTIMATE:
           particle: "DRAGON_BREATH"
     giam_sat:
-      display-name: "&cKiếm Florentino - Giám Sát Tinh Hệ"
+      display-name: "&cKiếm Florentino &7- &4Giám Sát"
+      material: NETHERITE_SWORD
       model-data: 1003
       permission: "elysium.skin.giam_sat"
       lore:
-        - "&7Sức mạnh cai quản vũ trụ."
-        - "&7Dành cho những người dẫn đầu."
-        - "&7"
-        - "&e✦ Phẩm chất: &cTUYỆT PHẨM"
+        - "&8▪ &7Quyền năng tối thượng của người"
+        - "&8▪ &7nắm giữ sinh mệnh các vì sao."
+        - ""
+        - "&e✨ Phẩm chất: &lTUYỆT PHẨM"
+        - "&c✨ Hiệu ứng: &fLửa Địa Ngục"
