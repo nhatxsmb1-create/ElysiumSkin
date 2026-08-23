@@ -77,4 +77,8 @@ public class CosmeticManager {
         }
         return null;
     }
+
+    public Map<String, List<SkinData>> getAllSkinsMap() {
+        return skinsByWeapon;
+    }
 }

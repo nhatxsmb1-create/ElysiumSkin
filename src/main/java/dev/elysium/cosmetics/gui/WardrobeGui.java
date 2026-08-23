@@ -131,7 +131,7 @@ public class WardrobeGui extends ElysiumGui {
                     }
                 } catch (Exception ignored) {}
             }
-            new WardrobeGui(plugin, weaponId, weaponName).open(player);
+            dev.elysium.core.ElysiumCore.getInstance().getGuiManager().open(player, new WardrobeGui(plugin, weaponId, weaponName));
         });
     }
 }

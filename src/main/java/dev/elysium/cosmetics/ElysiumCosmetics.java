@@ -41,6 +41,46 @@ public class ElysiumCosmetics extends JavaPlugin implements CommandExecutor {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length == 0) {
+            if (!(sender instanceof Player player)) return true;
+            
+            org.bukkit.inventory.ItemStack hand = player.getInventory().getItemInMainHand();
+            if (hand.getType().isAir() || !hand.hasItemMeta()) {
+                player.sendMessage("§cBạn phải cầm vũ khí trên tay để mở tủ đồ!");
+                return true;
+            }
+            
+            org.bukkit.persistence.PersistentDataContainer pdc = hand.getItemMeta().getPersistentDataContainer();
+            
+            // Check Weapon ID
+            org.bukkit.NamespacedKey wKey = org.bukkit.NamespacedKey.fromString("elysiumweapon:elysium_weapon_id");
+            String weaponId = null;
+            if (wKey != null && pdc.has(wKey, org.bukkit.persistence.PersistentDataType.STRING)) {
+                weaponId = pdc.get(wKey, org.bukkit.persistence.PersistentDataType.STRING);
+            }
+            
+            if (weaponId == null) {
+                player.sendMessage("§cVật phẩm trên tay không hỗ trợ Tủ Đồ Skin!");
+                return true;
+            }
+            
+            WardrobeGui gui = new WardrobeGui(this, weaponId, weaponId);
+            dev.elysium.core.ElysiumCore.getInstance().getGuiManager().open(player, gui);
+            return true;
+        }
+
+        if (args.length == 1 && args[0].equalsIgnoreCase("admin")) {
+            if (!(sender instanceof Player player)) return true;
+            if (!player.hasPermission("elysium.admin")) {
+                player.sendMessage("§cBạn không có quyền sử dụng lệnh này!");
+                return true;
+            }
+            
+            dev.elysium.cosmetics.gui.AdminSkinGui gui = new dev.elysium.cosmetics.gui.AdminSkinGui(this);
+            dev.elysium.core.ElysiumCore.getInstance().getGuiManager().open(player, gui);
+            return true;
+        }
+
         if (args.length >= 2 && args[0].equalsIgnoreCase("open")) {
             if (sender instanceof Player && !sender.hasPermission("elysium.admin")) return true;
             
@@ -49,7 +89,8 @@ public class ElysiumCosmetics extends JavaPlugin implements CommandExecutor {
             String weaponName = args.length > 3 ? args[3] : weaponId;
             
             if (target != null) {
-                new WardrobeGui(this, weaponId, weaponName).open(target);
+                WardrobeGui gui = new WardrobeGui(this, weaponId, weaponName);
+                dev.elysium.core.ElysiumCore.getInstance().getGuiManager().open(target, gui);
             }
             return true;
         }
