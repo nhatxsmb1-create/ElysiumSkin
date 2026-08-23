@@ -1,0 +1,10 @@
+name: ElysiumCosmetics
+version: 1.0.0
+main: dev.elysium.cosmetics.ElysiumCosmetics
+api-version: '1.21'
+depend: [ElysiumCore]
+softdepend: [ElysiumWeapon, ElysiumItem]
+commands:
+  cosmetics:
+    description: "Mo giao dien quan ly thoi trang"
+    aliases: [skin, wardrobe]
