@@ -1,4 +1,4 @@
-﻿package dev.elysium.cosmetics.gui;
+package dev.elysium.cosmetics.gui;
 
 import dev.elysium.core.gui.ElysiumGui;
 import dev.elysium.core.gui.ItemBuilder;
