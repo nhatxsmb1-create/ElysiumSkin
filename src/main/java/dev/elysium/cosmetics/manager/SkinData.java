@@ -34,6 +34,7 @@ public class SkinData {
     public String getWeaponId() { return weaponId; }
     public String getSkinId() { return skinId; }
     public String getDisplayName() { return displayName; }
+    public String getMaterial() { return material; }
     public int getModelData() { return modelData; }
     public String getPermission() { return permission; }
     public List<String> getLore() { return lore; }
