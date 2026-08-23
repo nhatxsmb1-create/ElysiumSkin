@@ -21,7 +21,7 @@ public class WardrobeGui extends ElysiumGui {
     private final String weaponName;
 
     public WardrobeGui(ElysiumCosmetics plugin, String weaponId, String weaponName) {
-        super(45, "&8✦ &0Tủ Đồ Skin &8✦");
+        super("&8✦ &0Tủ Đồ Skin &8✦", 45);
         this.plugin = plugin;
         this.weaponId = weaponId;
         this.weaponName = weaponName;
