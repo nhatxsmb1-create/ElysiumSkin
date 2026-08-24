@@ -69,6 +69,20 @@ public class ElysiumCosmetics extends JavaPlugin implements CommandExecutor {
             return true;
         }
 
+        if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
+            if (sender instanceof Player && !sender.hasPermission("elysium.admin")) {
+                sender.sendMessage("§cBạn không có quyền!");
+                return true;
+            }
+            try {
+                this.saveResource("skins.yml", true);
+                sender.sendMessage("§e[Hệ Thống] Đã đồng bộ & cập nhật toàn bộ file YML từ lõi Source!");
+            } catch (Exception ex) {}
+            cosmeticManager = new dev.elysium.cosmetics.manager.CosmeticManager(this);
+            sender.sendMessage("§a[Hệ Thống] Tải lại toàn bộ dữ liệu Plugin thành công!");
+            return true;
+        }
+
         if (args.length == 1 && args[0].equalsIgnoreCase("admin")) {
             if (!(sender instanceof Player player)) return true;
             if (!player.hasPermission("elysium.admin")) {
